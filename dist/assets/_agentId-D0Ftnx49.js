@@ -1,0 +1,1 @@
+import{l as e}from"./button-BD-AZiAh.js";import{a as t}from"./index-BT-vn-YK.js";import{t as n}from"./agents-Co3Lp7oQ.js";var r=e();function i(){let{agentId:e}=t.useParams();return(0,r.jsx)(n,{agentId:e})}export{i as component};
