@@ -6,7 +6,7 @@
 ── 工作
 總覽                          /
 Agents                        /agents             → /agents/$agentId → /chatrooms/$chatroomId
-Agent Profiles                /profiles           → /profiles/$profileId?tab=settings|tests|versions
+Agent Profiles                /profiles           → /profiles/$profileId?tab=settings|agent|tests|versions
 我的申請            (badge)   /requests
 ── 管理
 Golden Profiles               /goldens            → /goldens/$goldenId   （已合併 lineage）
@@ -19,9 +19,9 @@ Why this order:
 
 - Operations first. **Agents** is the ops home: status, today's runs, error rate, token, chatrooms and endpoint for each agent.
 - **Profile and agent are separate objects.**
-  - A profile is configuration with its own lifecycle: 草稿 → 審核中 → (已駁回) → 已核准待發布 → 已生效.
+  - A profile is configuration with its own lifecycle: 草稿 → 審核中 → (已駁回) → 已核准（核准即成為版本，沒有發布步驟）.
   - An agent is the running instance, with its own lifecycle: Active / Paused / Disabled. It has an agent ID, an endpoint and chatrooms (and runs). A profile has none of these.
-  - An agent exists only after the profile's first publish.
+  - An agent exists only after the profile's first approval.
 - **Golden Profiles merges the old Lineage page.**
   - Every golden is a root, with its department profiles beneath it: lifecycle, version, 是否最新, where the change is stuck, and agent status.
   - A seed user can see every golden and who inherits from it at a glance, then fork the one they like.
@@ -35,7 +35,7 @@ Flows entered from context:
 Hierarchy:
 
 ```
-Golden ──fork──▶ Agent Profile ──first publish──▶ Agent ──▶ Chatroom ──▶ Run
+Golden ──fork──▶ Agent Profile ──first approval──▶ Agent ──▶ Chatroom ──▶ Run
                      │  (draft)
                      └──▶ dev agent (temporary, runs the draft)
 ```
